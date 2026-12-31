@@ -1,4 +1,4 @@
-
+import os
 import gradio as gr
 import joblib
 import pandas as pd
@@ -68,4 +68,10 @@ demo = gr.Interface(
 )
 
 # Generate a temporary public link
-demo.launch(share=True)
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 10000))
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=port,
+        share=False
+    )
